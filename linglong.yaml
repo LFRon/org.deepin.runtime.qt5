@@ -1,0 +1,104 @@
+version: "1"
+
+package:
+  id: org.deepin.runtime.qt5
+  name: deepin qt5 runtime
+  kind: runtime
+  version: 25.2.1.0
+  description: The Qt5 runtime for Linyaps
+
+base: org.deepin.base/25.2.1
+
+build: |
+  bash -e build.bash
+
+sources:
+  # linglong:gen_deb_source sources amd64 https://ci.deepin.com/repo/deepin/deepin-community/stable crimson/release main commercial community
+  # linglong:gen_deb_source install libqt5core5a, libqt5gui5, libqt5widgets5, libqt5dbus5, libqt5opengl5, libqt5network5, libqt5sql5, libqt5xml5, libqt5svg5, libxcb1, libx11-xcb1, libfontconfig1, libinput10, libxkbcommon0, qtwayland5
+  - kind: file
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/main/f/fonts-noto/fonts-croscore_20201225-deepin_all.deb
+    digest: afbaf120869a08aa7dd14da9ad014de48a751aa4330534b531410bb86c411b55
+  - kind: file
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/main/f/fonts-freefont/fonts-freefont-otf_20120503-10_all.deb
+    digest: c66666da94b9a0477351ee9d6d7a247a0a3c842e428da770991b45f03be2ee72
+  - kind: file
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/main/f/fonts-freefont/fonts-freefont-ttf_20120503-10_all.deb
+    digest: 79b23c3945d4628463672a804a0e81bc4c262ef87cb6316afb40167a50bc3145
+  - kind: file
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/main/f/fonts-liberation/fonts-liberation_2.1.5-3_all.deb
+    digest: 9285213fd8d6515bc6c1be5b810bf39918a668a17024a9fd3541879ce7fb5344
+  - kind: file
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/main/t/tex-gyre/fonts-texgyre_20180621-3.1_all.deb
+    digest: f66d6f798c4b99d8490558cc8209c069b0fe5577c11378c0e01f9e87ddf10824
+  - kind: file
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/main/d/double-conversion/libdouble-conversion3_3.3.0-1_amd64.deb
+    digest: e6c6d028a74d0a752ae638ec19b8239f404c36d676c7569936f31000d25a75f4
+  - kind: file
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/main/libe/libevdev/libevdev2_1.12.0+dfsg-1_amd64.deb
+    digest: 48c0a7c73d835054b291645fa21fd597271e28a6eb98d8b22f2283e364e83893
+  - kind: file
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/main/libg/libgudev/libgudev-1.0-0_238-2deepin1_amd64.deb
+    digest: fb9f1c72e40fd7fece5eab37c9eb473bf3d19c84fb808512d60af3bc909a8c5f
+  - kind: file
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/main/libi/libinput/libinput-bin_1.26.0-1deepin3_amd64.deb
+    digest: eb9aca98fdaf66cc394f87b65799ae177c2f97ca300e0c55a34ac736525c9733
+  - kind: file
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/main/libi/libinput/libinput10_1.26.0-1deepin3_amd64.deb
+    digest: 52cbd20e0fc0708991bf66a0af9f5ad9a18d88a7552a8a1b46e209a2f54d25f0
+  - kind: file
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/main/m/md4c/libmd4c0_0.4.8-1_amd64.deb
+    digest: 9f1630409adb3464aa42afc519d2163a7741d152b53c937eddea55b9fb6fb10a
+  - kind: file
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/main/m/mtdev/libmtdev1_1.1.6-1_amd64.deb
+    digest: 28686d830a44272e63013aae1e508f0f767ea28c2a4856d6c6724e11b2a6f93e
+  - kind: file
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/main/q/qtbase-opensource-src/libqt5core5a_5.15.8-1+deepin10_amd64.deb
+    digest: 9c271d6dd6f7a6596ed2b700d513c7e0b1171c10190a0e052dfca40878b314b7
+  - kind: file
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/main/q/qtbase-opensource-src/libqt5dbus5_5.15.8-1+deepin10_amd64.deb
+    digest: 548ff230b9dea102165cd00be7fa4ebb1facc7aaaa660cb89e150a069b25b0aa
+  - kind: file
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/main/q/qtbase-opensource-src/libqt5gui5_5.15.8-1+deepin10_amd64.deb
+    digest: cd9608cfedddf7d2ef2783c10152cde18cfe71546a09be1c3cf41045046452c3
+  - kind: file
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/main/q/qtbase-opensource-src/libqt5network5_5.15.8-1+deepin10_amd64.deb
+    digest: 4a3f5bbff71bd143b94b0f5d3a5da959bf588bc68db4ff6d3e374661d5df9a91
+  - kind: file
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/main/q/qtbase-opensource-src/libqt5opengl5_5.15.8-1+deepin10_amd64.deb
+    digest: 29344d358f9483f50b3578c84c2a9a1d94c223d89d7acdd3db2fc427f52dbe5f
+  - kind: file
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/main/q/qtdeclarative-opensource-src/libqt5qml5_5.15.8-1+dde_amd64.deb
+    digest: 828c88dd9441b68011c961b8ac79bca8f7f004910417bd4daab04f3d7c21d631
+  - kind: file
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/main/q/qtdeclarative-opensource-src/libqt5qmlmodels5_5.15.8-1+dde_amd64.deb
+    digest: 2071c16af00c138773e1568c91adc75edd934654e8cd59f09fdf1c0898bba6c6
+  - kind: file
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/main/q/qtdeclarative-opensource-src/libqt5quick5_5.15.8-1+dde_amd64.deb
+    digest: bd7f48e8fb76f264a80f7a54bfafdce1cb342b9a8fd040824555bcb5b36ac1f8
+  - kind: file
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/main/q/qtbase-opensource-src/libqt5sql5_5.15.8-1+deepin10_amd64.deb
+    digest: 4065bca90f778dfd5e892603c5132e6e3e1a7ba013034a5231c06f3d8f62a72a
+  - kind: file
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/main/q/qtsvg-opensource-src/libqt5svg5_5.15.8-1+dde_amd64.deb
+    digest: ec01534caddc2130f4c8570ac5a74218a6f98ca25852a203288556a141bfe7ca
+  - kind: file
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/main/q/qtwayland-opensource-src/libqt5waylandclient5_5.15.8-1+dde_amd64.deb
+    digest: 736b5ba7f773a36bae3e497bb21064e12ecfbb25401f1f183ef4f0f7e2af1f59
+  - kind: file
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/main/q/qtwayland-opensource-src/libqt5waylandcompositor5_5.15.8-1+dde_amd64.deb
+    digest: 06d02a00fb7dd93710e14d04cd2d7afd523ffa3d0ba28e7ae477b9f2cbba5670
+  - kind: file
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/main/q/qtbase-opensource-src/libqt5widgets5_5.15.8-1+deepin10_amd64.deb
+    digest: 749fc2c12ce2621ad8ef40cb7da61fdaebb785354b09129a90819f6d64249f9c
+  - kind: file
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/main/q/qtbase-opensource-src/libqt5xml5_5.15.8-1+deepin10_amd64.deb
+    digest: e59f915d2792a9907aea99f982a682057bf79e14578d1769e4a7bd66c4cc8001
+  - kind: file
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/main/libw/libwacom/libwacom-common_1.12-1_all.deb
+    digest: ae18d0c6d1b68084756ae6a5ca4d4d680659ad6a9e5384bdbb49de48ffb75bd8
+  - kind: file
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/main/libw/libwacom/libwacom2_1.12-1_amd64.deb
+    digest: 2e0eb22e108ff3de178a570dcd21ab3d6cc16f6baf94bec37595008786789280
+  - kind: file
+    url: https://ci.deepin.com/repo/deepin/deepin-community/stable/pool/main/q/qtwayland-opensource-src/qtwayland5_5.15.8-1+dde_amd64.deb
+    digest: d3d149af47f845c12c9caacadadd69c14e825f526bbd9e1ee7e90ca67401cbc5
